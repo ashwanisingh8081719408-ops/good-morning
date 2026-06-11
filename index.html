@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning Monika ✨</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(to top,#ffb347,#ffd700,#87CEEB);
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+/* SUN */
+.sun{
+position:absolute;
+width:220px;
+height:220px;
+background:gold;
+border-radius:50%;
+box-shadow:0 0 120px gold;
+left:50%;
+bottom:-250px;
+transform:translateX(-50%);
+animation:sunrise 5s ease forwards;
+}
+
+@keyframes sunrise{
+to{ bottom:55%; }
+}
+
+/* FLOAT TEXT */
+.radhe{
+position:absolute;
+font-size:60px;
+font-weight:bold;
+color:rgba(255,255,255,.12);
+white-space:nowrap;
+animation:float 25s linear infinite;
+}
+
+.r1{ top:10%; left:-30%; }
+.r2{ top:45%; right:-30%; animation-duration:30s; }
+.r3{ bottom:15%; left:-40%; animation-duration:35s; }
+
+@keyframes float{
+0%{ transform:translateX(0); }
+100%{ transform:translateX(120vw); }
+}
+
+/* CARD */
+.card{
+position:relative;
+z-index:10;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:25px;
+width:90%;
+max-width:500px;
+text-align:center;
+color:white;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+animation:fadeIn 1s ease;
+}
+
+/* 🔥 FIRST PAGE COLOR EFFECT */
+#page1{
+background:linear-gradient(45deg,rgba(255,0,150,.3),rgba(0,255,255,.2),rgba(255,255,0,.2));
+animation:colorMove 6s infinite alternate;
+}
+
+@keyframes colorMove{
+0%{filter:hue-rotate(0deg);}
+100%{filter:hue-rotate(180deg);}
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+h1{ font-size:2.5rem; margin-bottom:10px; }
+h2{ margin-bottom:15px; }
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+background:white;
+color:#ff8c00;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.option{
+display:block;
+width:100%;
+margin:10px 0;
+padding:12px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+font-size:16px;
+}
+
+.hidden{ display:none; }
+
+.result{
+font-size:20px;
+margin-top:15px;
+font-weight:bold;
+}
+
+.final{
+font-size:24px;
+line-height:1.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sun"></div>
+
+<div class="radhe r1">RADHE KRISHNA 😄</div>
+<div class="radhe r2">RADHE KRISHNA 😄</div>
+<div class="radhe r3">RADHE KRISHNA 😄</div>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+<h1>🌞 GOOD MORNING 🌞</h1>
+<h2>Monika Singh ✨</h2>
+
+<p>Krishna ji ki kripa sada tum par bani rahe 💛</p>
+
+<button onclick="startQuiz()">Start Surprise Quiz 🎁</button>
+</div>
+
+<!-- QUIZ 1 -->
+<div class="card hidden" id="quiz1">
+<h2>🍜 Tumhe khane mein kya pasand hai?</h2>
+
+<button class="option" onclick="foodAnswer()">Pizza 🍕</button>
+<button class="option" onclick="foodAnswer()">Burger 🍔</button>
+<button class="option" onclick="foodAnswer()">Pasta 🍝</button>
+<button class="option" onclick="foodAnswer()">Momo 🥟</button>
+
+<div id="foodResult" class="result hidden">
+😄 Mera guess: MOMO!
+<br><br>
+<button onclick="nextQuiz()">Next ➜</button>
+</div>
+</div>
+
+<!-- QUIZ 2 -->
+<div class="card hidden" id="quiz2">
+<h2>😜 Kya tum budhu ho?</h2>
+
+<button class="option" onclick="budhuAnswer()">Haan 😂</button>
+<button class="option" onclick="budhuAnswer()">Bilkul Haan 🤣</button>
+<button class="option" onclick="budhuAnswer()">Thodi Si 😆</button>
+<button class="option" onclick="budhuAnswer()">Pakka Haan 😜</button>
+
+<div id="budhuResult" class="result hidden">
+😂 Ye prank tha!
+<br><br>
+<button onclick="nextQuiz2()">Next 😄</button>
+</div>
+</div>
+
+<!-- QUIZ 3 -->
+<div class="card hidden" id="quiz3">
+<h2>🔥 Tumhara famous name kya hai?</h2>
+
+<button class="option" onclick="q3()">Budhu 😂</button>
+<button class="option" onclick="q3()">Chhota Don 😎</button>
+<button class="option" onclick="q3()">Cutie Pie 😄</button>
+<button class="option" onclick="q3()">Boss Lady 👑</button>
+
+<div id="q3res" class="result hidden">
+😄 Sahi naam pakda!
+<br><br>
+<button onclick="nextQuiz3()">Next ➜</button>
+</div>
+</div>
+
+<!-- QUIZ 4 -->
+<div class="card hidden" id="quiz4">
+<h2>🍛 Malik bhandara kab de rahe ho?</h2>
+
+<button class="option" onclick="q4()">Aaj 😆</button>
+<button class="option" onclick="q4()">Kal 😂</button>
+<button class="option" onclick="q4()">Jab paisa aayega 💸</button>
+<button class="option" onclick="q4()">Time lagega ⏳ (kitna? pata nahi 🤣)</button>
+
+<div id="q4res" class="result hidden">
+🤣 Planning on fire!
+<br><br>
+<button onclick="nextQuiz4()">Next ➜</button>
+</div>
+</div>
+
+<!-- QUIZ 5 -->
+<div class="card hidden" id="quiz5">
+<h2>🥳 Pani puri khane chalogi?</h2>
+
+<button class="option" onclick="q5()">Haan 😍</button>
+<button class="option" onclick="q5()">Haan but mere paiso se 😂</button>
+<button class="option" onclick="q5()">Of course 😄</button>
+<button class="option" onclick="q5()">100% ready 🤤</button>
+
+<div id="q5res" class="result hidden">
+😆 Deal done!
+<br><br>
+<button onclick="showFinal()">Final Surprise 🎉</button>
+</div>
+</div>
+
+<!-- FINAL -->
+<div class="card hidden" id="finalPage">
+<div class="final">
+🌞 Good Morning Monika ✨<br><br>
+
+Krishna ji ki kripa sada tum par bani rahe 💛<br>
+Har din khushiyon se bhara ho 😄🌸
+</div>
+</div>
+
+<script>
+
+function startQuiz(){
+document.getElementById("page1").classList.add("hidden");
+document.getElementById("quiz1").classList.remove("hidden");
+}
+
+function foodAnswer(){
+document.getElementById("foodResult").classList.remove("hidden");
+}
+
+function nextQuiz(){
+document.getElementById("quiz1").classList.add("hidden");
+document.getElementById("quiz2").classList.remove("hidden");
+}
+
+function budhuAnswer(){
+document.getElementById("budhuResult").classList.remove("hidden");
+}
+
+function nextQuiz2(){
+document.getElementById("quiz2").classList.add("hidden");
+document.getElementById("quiz3").classList.remove("hidden");
+}
+
+function q3(){
+document.getElementById("q3res").classList.remove("hidden");
+}
+
+function nextQuiz3(){
+document.getElementById("quiz3").classList.add("hidden");
+document.getElementById("quiz4").classList.remove("hidden");
+}
+
+function q4(){
+document.getElementById("q4res").classList.remove("hidden");
+}
+
+function nextQuiz4(){
+document.getElementById("quiz4").classList.add("hidden");
+document.getElementById("quiz5").classList.remove("hidden");
+}
+
+function q5(){
+document.getElementById("q5res").classList.remove("hidden");
+}
+
+function showFinal(){
+document.getElementById("quiz5").classList.add("hidden");
+document.getElementById("finalPage").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
